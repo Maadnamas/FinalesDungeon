@@ -1,0 +1,500 @@
+fileFormatVersion: 2
+guid: b1e3a6be9a4cc164bb563ae44ed35a4f
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SkeletonCartoon_M
+    second: {fileID: 2100000, guid: dad3510e2852bdb4fa0f115c5b430aa7, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: Joint_Hips
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftUpLeg
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightUpLeg
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftLeg
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightLeg
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_Spine
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_Neck
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_Head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftShoulder
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightShoulder
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftArm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightArm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftForeArm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightForeArm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftHand
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightHand
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftHandThumb1
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftHandThumb2
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftHandIndex1
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_LeftHandIndex2
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightHandThumb1
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightHandThumb2
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightHandIndex1
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: Joint_RightHandIndex2
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Free Pack - Cartoon Skeleton (Rigged)(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: SM_SkeletonCartoon
+      parentName: Free Pack - Cartoon Skeleton (Rigged)(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_Hips
+      parentName: Free Pack - Cartoon Skeleton (Rigged)(Clone)
+      position: {x: -0, y: 0.89336014, z: -0.0806287}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_Spine
+      parentName: Joint_Hips
+      position: {x: -0, y: 0.20607977, z: -0.02368838}
+      rotation: {x: -0.05719136, y: 0, z: -0, w: 0.99836326}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_Spine1
+      parentName: Joint_Spine
+      position: {x: -0, y: 0.34601977, z: 0.0044003795}
+      rotation: {x: -1.6123007e-18, y: 0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_Neck
+      parentName: Joint_Spine1
+      position: {x: -0, y: 0.31228015, z: -0.0975667}
+      rotation: {x: 0.05719144, y: 0, z: -0, w: 0.99836326}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_Head
+      parentName: Joint_Neck
+      position: {x: -0, y: 0.18404968, z: 0.015688168}
+      rotation: {x: 6.938894e-18, y: 0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_HeadEnd
+      parentName: Joint_Head
+      position: {x: -0, y: 1.0448254, z: 0.23267122}
+      rotation: {x: 6.938894e-18, y: 0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftShoulder
+      parentName: Joint_Spine1
+      position: {x: -0.13740069, y: 0.18793347, z: 0.09426336}
+      rotation: {x: 0.58140063, y: -0.38538453, z: 0.61843616, w: 0.36192372}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftArm
+      parentName: Joint_LeftShoulder
+      position: {x: 0.024357684, y: 0.35977873, z: -0.14847288}
+      rotation: {x: -0.45184806, y: -0.10552452, z: 0.023152204, w: 0.8855292}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftForeArm
+      parentName: Joint_LeftArm
+      position: {x: 0.045424554, y: 0.3662316, z: 0.18944155}
+      rotation: {x: 0.04886448, y: -0.21390963, z: -0.2172715, w: 0.95112985}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftHand
+      parentName: Joint_LeftForeArm
+      position: {x: -0.047803305, y: 0.37835693, z: 0.14035188}
+      rotation: {x: 0.068293534, y: 0.16373056, z: 0.07171728, w: 0.9815217}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftHandThumb1
+      parentName: Joint_LeftHand
+      position: {x: 0.099299826, y: 0.12352864, z: -0.000034852434}
+      rotation: {x: 0.008990615, y: -0.0024858264, z: -0.302892, w: 0.9529793}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftHandThumb2
+      parentName: Joint_LeftHandThumb1
+      position: {x: -0.0073248665, y: 0.08273697, z: -0.0011395034}
+      rotation: {x: 0.013070141, y: -0.013421074, z: -0.19097202, w: 0.9814167}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftHandThumb3
+      parentName: Joint_LeftHandThumb2
+      position: {x: -0.036961794, y: 0.06214621, z: -0.001409313}
+      rotation: {x: -0.016000051, y: 2.2334848e-16, z: -7.970335e-17, w: 0.999872}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftHandIndex1
+      parentName: Joint_LeftHand
+      position: {x: -0.008722514, y: 0.15624009, z: 0.03486619}
+      rotation: {x: 0.0034575914, y: -0.00022893303, z: -0.06607063, w: 0.99780893}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftHandIndex2
+      parentName: Joint_LeftHandIndex1
+      position: {x: -0.019695867, y: 0.09370209, z: 0.018864384}
+      rotation: {x: 0.062566355, y: 1.6794376e-16, z: 1.728181e-17, w: 0.99804085}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftHandIndex3
+      parentName: Joint_LeftHandIndex2
+      position: {x: -0.023456153, y: 0.080144234, z: 0.0062161186}
+      rotation: {x: -0.00073774304, y: 1.3875738e-16, z: 2.7857954e-17, w: 0.99999976}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightShoulder
+      parentName: Joint_Spine1
+      position: {x: 0.13740069, y: 0.18775469, z: 0.09581886}
+      rotation: {x: -0.58511704, y: -0.3829372, z: 0.61539483, w: -0.36371192}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightArm
+      parentName: Joint_RightShoulder
+      position: {x: -0.018419832, y: 0.3598047, z: -0.14923944}
+      rotation: {x: -0.22447106, y: 0.1397679, z: -0.042008102, w: 0.96349}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightForeArm
+      parentName: Joint_RightArm
+      position: {x: -0.028452128, y: 0.41381952, z: -0.0037786518}
+      rotation: {x: -0.07228505, y: 0.21257368, z: 0.17621166, w: 0.9584033}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightHand
+      parentName: Joint_RightForeArm
+      position: {x: 0.1019694, y: 0.38816097, z: 0.06382729}
+      rotation: {x: 0.069022715, y: -0.15594205, z: -0.07486424, w: 0.9825036}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightHandThumb1
+      parentName: Joint_RightHand
+      position: {x: -0.09254626, y: 0.1258759, z: -0.026652165}
+      rotation: {x: -0.19089141, y: 0.06504424, z: 0.25329214, w: 0.94613576}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightHandThumb2
+      parentName: Joint_RightHandThumb1
+      position: {x: 0.00349598, y: 0.08186635, z: 0.013639528}
+      rotation: {x: 0.09742512, y: 0.0018930731, z: -0.015900534, w: 0.9951141}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightHandThumb3
+      parentName: Joint_RightHandThumb2
+      position: {x: 0.005223103, y: 0.07212511, z: -0.0010044266}
+      rotation: {x: 0.03398151, y: -2.555845e-17, z: 6.5090875e-17, w: 0.9994225}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightHandIndex1
+      parentName: Joint_RightHand
+      position: {x: 0.017666675, y: 0.15934373, z: -0.00038589895}
+      rotation: {x: -0.007038355, y: -0.00053348806, z: 0.075578585, w: 0.9971149}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightHandIndex2
+      parentName: Joint_RightHandIndex1
+      position: {x: 0.027050287, y: 0.09376452, z: -0.0006438742}
+      rotation: {x: 0.02656827, y: -0.01638162, z: -0.16385671, w: 0.9859902}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightHandIndex3
+      parentName: Joint_RightHandIndex2
+      position: {x: 0.002634398, y: 0.083523795, z: -0.0053656152}
+      rotation: {x: -0.043692704, y: 2.3181384e-17, z: 1.0519673e-16, w: 0.999045}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftUpLeg
+      parentName: Joint_Hips
+      position: {x: -0.24836002, y: -0.14631318, z: -0.0026884817}
+      rotation: {x: 0.000010016528, y: 0.0038873428, z: 0.99998915, w: -0.0025766753}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftLeg
+      parentName: Joint_LeftUpLeg
+      position: {x: -0.0058593373, y: 0.35448667, z: 0.034121815}
+      rotation: {x: -0.07962424, y: 0.0022302102, z: -0.02790925, w: 0.99643165}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftFoot
+      parentName: Joint_LeftLeg
+      position: {x: -0.0134880245, y: 0.29507726, z: 0.013902687}
+      rotation: {x: 0.5262721, y: 0.14205196, z: -0.089685634, w: 0.8335559}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_LeftToeBase
+      parentName: Joint_LeftFoot
+      position: {x: -0.061588187, y: 0.16561331, z: 0.045387853}
+      rotation: {x: 0.2946638, y: 0.030168548, z: -0.009307686, w: 0.9550793}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightUpLeg
+      parentName: Joint_Hips
+      position: {x: 0.24836002, y: -0.14631318, z: -0.0020038723}
+      rotation: {x: -0.000006827079, y: 0.0026494975, z: 0.9999932, w: 0.0025767277}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightLeg
+      parentName: Joint_RightUpLeg
+      position: {x: 0.00585985, y: 0.3543816, z: 0.03130685}
+      rotation: {x: -0.07761841, y: -0.0021732359, z: 0.027903503, w: 0.99659026}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightFoot
+      parentName: Joint_RightLeg
+      position: {x: 0.01348671, y: 0.29477668, z: 0.015573682}
+      rotation: {x: 0.52360874, y: -0.14376515, z: 0.090163946, w: 0.8348868}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Joint_RightToeBase
+      parentName: Joint_RightFoot
+      position: {x: 0.061791938, y: 0.16185857, z: 0.043793853}
+      rotation: {x: 0.29679048, y: -0.028648676, z: 0.0089082355, w: 0.95447123}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

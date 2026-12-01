@@ -25,11 +25,18 @@ public class SkeletonEnemy : MonoBehaviour
     [SerializeField] private float attackCooldown = 1.3f;
     [SerializeField] private float gravity = -20f;
 
-    [Header("Efectos Visuales (ToonExplosions)")]
-    [SerializeField] private GameObject spawnVfxPrefab; // <- Arrastrá "Smoke"
-    [SerializeField] private GameObject hitVfxPrefab;   // <- Arrastrá "Triangles Explode" o "Blood Splash"
-    [SerializeField] private GameObject deathVfxPrefab; // <- Arrastrá "Explosion Fire" o "Spheres Explode"
-    [SerializeField] private float vfxScale = 0.6f;     // Ajustalo si se ven muy grandes
+    [Header("Game Feel al recibir golpe")]
+    [SerializeField] private float flashDuration = 0.08f;
+    [SerializeField] private float knockbackForce = 3.5f;
+    [SerializeField] private float hitStunDuration = 0.12f;
+
+    [Header("Efectos Visuales")]
+    [SerializeField] private GameObject spawnVfxPrefab;
+    [SerializeField] private GameObject hitVfxPrefab;
+    [SerializeField] private GameObject deathVfxPrefab;
+    [SerializeField] private float vfxScale = 0.6f;
+    [SerializeField] private GameObject lootDropVfxPrefab; // <- Arrastrá "vfx_LootDrop_01"
+    [SerializeField] private float xpReward = 15f;
 
     [Header("Animaciones")]
     [SerializeField] private Animator animator;
@@ -46,8 +53,13 @@ public class SkeletonEnemy : MonoBehaviour
     private Health health;
     private Transform playerTransform;
     private IDamageable playerDamageable;
-    private Renderer[] renderers;
+    private SkinnedMeshRenderer[] meshRenderers;
+    private Material[][] normalMaterials;
+    private static Material whiteFlashMaterial;
 
+    private Vector3 baseScale = Vector3.one * 0.5f;
+    private Vector3 knockbackVelocity;
+    private float hitStunTimer;
     private float verticalVelocity;
     private float attackTimer;
     private bool useWalk;
@@ -58,12 +70,32 @@ public class SkeletonEnemy : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        controller.enabled = true;
+
         health = GetComponent<Health>();
+        health.SetTeam(Team.Enemy);
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
 
-        renderers = GetComponentsInChildren<Renderer>();
+        meshRenderers = GetComponentsInChildren<SkinnedMeshRenderer>();
+        normalMaterials = new Material[meshRenderers.Length][];
+        for (int i = 0; i < meshRenderers.Length; i++)
+        {
+            normalMaterials[i] = meshRenderers[i].materials;
+        }
+
+        if (whiteFlashMaterial == null)
+        {
+            Shader unlit = Shader.Find("Universal Render Pipeline/Unlit")
+                        ?? Shader.Find("Unlit/Color")
+                        ?? Shader.Find("Sprites/Default");
+            whiteFlashMaterial = new Material(unlit);
+            if (whiteFlashMaterial.HasProperty("_BaseColor")) whiteFlashMaterial.SetColor("_BaseColor", Color.white * 2f);
+            if (whiteFlashMaterial.HasProperty("_Color")) whiteFlashMaterial.SetColor("_Color", Color.white * 2f);
+        }
+
+        baseScale = transform.localScale;
 
         PlayerMovement player = FindFirstObjectByType<PlayerMovement>();
         if (player != null)
@@ -75,7 +107,6 @@ public class SkeletonEnemy : MonoBehaviour
 
     private void Start()
     {
-        // Humo al aparecer en el mapa
         SpawnVfx(spawnVfxPrefab, transform.position + Vector3.up * 0.1f, vfxScale);
     }
 
@@ -94,7 +125,9 @@ public class SkeletonEnemy : MonoBehaviour
     public void ApplyVariant(EnemyVariant variant)
     {
         gameObject.name = "Skeleton_" + variant.variantName;
-        transform.localScale = Vector3.one * variant.scale;
+        baseScale = Vector3.one * variant.scale;
+        transform.localScale = baseScale;
+
         health.Initialize(variant.maxHealth);
         moveSpeed = variant.moveSpeed;
         damage = variant.damage;
@@ -107,6 +140,9 @@ public class SkeletonEnemy : MonoBehaviour
 
     private void Update()
     {
+        // Volver elásticamente del Squash & Stretch a su escala normal
+        transform.localScale = Vector3.Lerp(transform.localScale, baseScale, 16f * Time.deltaTime);
+
         if (health.IsDead || playerTransform == null) return;
 
         if (playerDamageable != null && playerDamageable.IsDead)
@@ -116,6 +152,7 @@ public class SkeletonEnemy : MonoBehaviour
         }
 
         if (attackTimer > 0f) attackTimer -= Time.deltaTime;
+        if (hitStunTimer > 0f) hitStunTimer -= Time.deltaTime;
 
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
@@ -134,24 +171,32 @@ public class SkeletonEnemy : MonoBehaviour
 
         Vector3 moveVector = Vector3.zero;
 
-        if (dist > attackDistance)
+        // Si no está aturdido por el golpe, camina o ataca
+        if (hitStunTimer <= 0f)
         {
-            moveVector = toPlayer.normalized * moveSpeed;
-            PlayAnim(useWalk ? walkAnim : runAnim);
-        }
-        else
-        {
-            if (attackTimer <= 0f)
+            if (dist > attackDistance)
             {
-                attackTimer = attackCooldown;
-                PlayAnim(attackAnim, forceRestart: true);
-                playerDamageable?.TakeDamage(damage);
+                moveVector = toPlayer.normalized * moveSpeed;
+                PlayAnim(useWalk ? walkAnim : runAnim);
             }
-            else if (currentAnim != attackAnim)
+            else
             {
-                PlayAnim(idleAnim);
+                if (attackTimer <= 0f)
+                {
+                    attackTimer = attackCooldown;
+                    PlayAnim(attackAnim, forceRestart: true);
+                    playerDamageable?.TakeDamage(damage);
+                }
+                else if (currentAnim != attackAnim)
+                {
+                    PlayAnim(idleAnim);
+                }
             }
         }
+
+        // Aplicar y desacelerar el micro-knockback del golpe
+        knockbackVelocity = Vector3.Lerp(knockbackVelocity, Vector3.zero, 14f * Time.deltaTime);
+        moveVector += knockbackVelocity;
 
         moveVector.y = verticalVelocity;
         controller.Move(moveVector * Time.deltaTime);
@@ -162,26 +207,72 @@ public class SkeletonEnemy : MonoBehaviour
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(HitFlash());
 
-        // Efecto de golpe en el pecho del esqueleto
+        // Squash & Stretch (se ensancha y achata un instante por el impacto)
+        transform.localScale = new Vector3(baseScale.x * 1.25f, baseScale.y * 0.78f, baseScale.z * 1.25f);
+
+        // Micro-Knockback empujándolo hacia atrás desde el mago
+        if (playerTransform != null)
+        {
+            Vector3 pushDir = (transform.position - playerTransform.position);
+            pushDir.y = 0f;
+            knockbackVelocity = pushDir.normalized * knockbackForce;
+        }
+        hitStunTimer = hitStunDuration;
+
+        // Screen shake corto y seco al conectar golpe
+        DiabloCamera.Shake(0.14f, 0.11f, triggerHitStop: true);
+
         SpawnVfx(hitVfxPrefab, transform.position + Vector3.up * 0.8f, vfxScale);
     }
 
     private void HandleDied()
     {
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        RestoreNormalMaterials();
+
         controller.enabled = false;
-        SetColor(baseTint * 0.5f);
+        SetColor(baseTint * 0.45f);
         PlayAnim(dieAnim, forceRestart: true);
 
-        // Explosión al morir
+        // Screen shake más fuerte al matar
+        DiabloCamera.Shake(0.26f, 0.2f, triggerHitStop: false);
+
         SpawnVfx(deathVfxPrefab, transform.position + Vector3.up * 0.5f, vfxScale * 1.2f);
 
         OnDied?.Invoke(this);
         StartCoroutine(SinkAndDestroy());
+        XpGem.Spawn(transform.position, xpReward, lootDropVfxPrefab);
+    }
+
+    private IEnumerator HitFlash()
+    {
+        // Reemplaza temporalmente el material por Blanco Puro Unlit (100% blanco sólido)
+        for (int i = 0; i < meshRenderers.Length; i++)
+        {
+            Material[] flashMats = new Material[normalMaterials[i].Length];
+            for (int m = 0; m < flashMats.Length; m++)
+                flashMats[m] = whiteFlashMaterial;
+            meshRenderers[i].materials = flashMats;
+        }
+
+        yield return new WaitForSeconds(flashDuration);
+
+        if (!health.IsDead)
+            RestoreNormalMaterials();
+    }
+
+    private void RestoreNormalMaterials()
+    {
+        for (int i = 0; i < meshRenderers.Length; i++)
+        {
+            if (meshRenderers[i] != null)
+                meshRenderers[i].materials = normalMaterials[i];
+        }
     }
 
     private IEnumerator SinkAndDestroy()
     {
-        yield return new WaitForSeconds(1.4f); // Espera a que caiga al piso
+        yield return new WaitForSeconds(1.4f);
         float elapsed = 0f;
         while (elapsed < 1f)
         {
@@ -201,18 +292,11 @@ public class SkeletonEnemy : MonoBehaviour
             vfx.AddComponent<VfxFadeOut>();
     }
 
-    private IEnumerator HitFlash()
-    {
-        SetColor(Color.white * 2f);
-        yield return new WaitForSeconds(0.1f);
-        if (!health.IsDead) SetColor(baseTint);
-    }
-
     private void SetColor(Color color)
     {
-        foreach (Renderer r in renderers)
+        for (int i = 0; i < normalMaterials.Length; i++)
         {
-            foreach (Material mat in r.materials)
+            foreach (Material mat in normalMaterials[i])
             {
                 if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", color);
                 if (mat.HasProperty("_Color")) mat.SetColor("_Color", color);

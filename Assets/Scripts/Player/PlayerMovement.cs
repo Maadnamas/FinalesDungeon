@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,12 +15,22 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float gravity = -20f;
     [SerializeField] private float landingDuration = 0.2f;
 
+    [Header("Dash con Shift (Sistema de Cargas)")]
+    [SerializeField] private int maxDashCharges = 3;
+    [SerializeField] private float dashRechargeTime = 2.8f; // Segundos para recuperar 1 carga
+    [SerializeField] private float dashSpeed = 21f;
+    [SerializeField] private float dashDuration = 0.18f;
+    [SerializeField] private GameObject dashVfxPrefab;      // <- Arrastrá tu efecto de líneas de movimiento acá
+    [SerializeField] private float dashVfxScale = 0.22f;
+
     [Header("Ataque con Mouse (Área efectiva)")]
     [SerializeField] private float attackDamage = 25f;
     [SerializeField] private float attackRange = 6f;
     [SerializeField] private float attackRadius = 2f;
+    public int ExtraMiniLightnings => extraMiniLightnings;
     [SerializeField] private float attackDuration = 0.55f;
     [SerializeField] private float attackCooldown = 0.7f;
+    [SerializeField] private int extraMiniLightnings = 0;
 
     [Header("Efectos Visuales (VFX)")]
     [SerializeField] private GameObject attackVfxPrefab;
@@ -37,11 +48,18 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private string jumpEndAnim = "JumpEnd";
     [SerializeField] private string dieAnim = "Die";
 
+    // Propiedades públicas para AttackIndicators
     public float AttackRange => attackRange;
     public float AttackRadius => attackRadius;
+    public float CooldownProgress => cooldownTimer <= 0f ? 1f : 1f - Mathf.Clamp01(cooldownTimer / Mathf.Max(0.01f, attackCooldown));
+
+    public int MaxDashCharges => maxDashCharges;
+    public int CurrentDashCharges { get; private set; }
+    public float DashRechargeProgress => CurrentDashCharges >= maxDashCharges ? 1f : Mathf.Clamp01(dashRechargeTimer / Mathf.Max(0.01f, dashRechargeTime));
 
     private CharacterController controller;
     private Health health;
+    private PlayerStats stats;
     private Camera mainCamera;
 
     private Vector2 moveInput;
@@ -53,10 +71,16 @@ public class PlayerMovement : MonoBehaviour
     private bool isAttacking;
     private bool isJumping;
     private bool isFalling;
+    private bool isDashing;
+    private float dashTimer;
+    private float dashRechargeTimer;
+    private Vector3 dashDirection;
+
     private float airTime;
     private float attackTimer;
     private float cooldownTimer;
     private float landingTimer;
+    private float vfxRadiusMultiplier = 1f;
     private Vector3 lastAttackPoint;
 
     private void Awake()
@@ -65,8 +89,11 @@ public class PlayerMovement : MonoBehaviour
         health = GetComponent<Health>();
         health.SetTeam(Team.Player);
 
+        stats = GetComponent<PlayerStats>() ?? gameObject.AddComponent<PlayerStats>();
+
         mainCamera = Camera.main;
         attackTargetRotation = transform.rotation;
+        CurrentDashCharges = maxDashCharges;
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
@@ -74,22 +101,21 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        if (health != null)
-            health.OnDied += Die;
+        if (health != null) health.OnDied += Die;
     }
 
     private void OnDisable()
     {
-        if (health != null)
-            health.OnDied -= Die;
+        if (health != null) health.OnDied -= Die;
     }
 
     private void Update()
     {
-        if (isDead) return;
+        if (isDead || Time.timeScale == 0f) return;
 
         UpdateTimers();
         ReadInput();
+        HandleDashInput();
         HandleAttackInput();
         MoveAndJump();
         UpdateAnimation();
@@ -106,6 +132,29 @@ public class PlayerMovement : MonoBehaviour
             if (attackTimer <= 0f)
                 isAttacking = false;
         }
+
+        if (isDashing)
+        {
+            dashTimer -= Time.deltaTime;
+            if (dashTimer <= 0f)
+            {
+                isDashing = false;
+                controller.detectCollisions = true;
+            }
+        }
+
+        // Recarga continua de las cargas de Dash
+        if (CurrentDashCharges < maxDashCharges)
+        {
+            dashRechargeTimer += Time.deltaTime;
+            if (dashRechargeTimer >= dashRechargeTime)
+            {
+                dashRechargeTimer -= dashRechargeTime;
+                CurrentDashCharges++;
+                if (CurrentDashCharges >= maxDashCharges)
+                    dashRechargeTimer = 0f;
+            }
+        }
     }
 
     private void ReadInput()
@@ -119,17 +168,76 @@ public class PlayerMovement : MonoBehaviour
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) moveInput.x -= 1f;
     }
 
+    private void HandleDashInput()
+    {
+        if (Keyboard.current == null) return;
+        if (isDashing || CurrentDashCharges <= 0) return;
+
+        if (Keyboard.current.leftShiftKey.wasPressedThisFrame)
+        {
+            StartDash();
+        }
+    }
+
+    private void StartDash()
+    {
+        CurrentDashCharges--;
+        isDashing = true;
+        dashTimer = dashDuration;
+
+        // Durante el dash atraviesa esqueletos sin quedar encerrado
+        controller.detectCollisions = false;
+
+        // Si se está moviendo con WASD, dashea hacia ahí; si está quieto, hacia donde mira
+        if (moveInput.sqrMagnitude > 0.01f)
+        {
+            Vector3 camForward = mainCamera.transform.forward;
+            Vector3 camRight = mainCamera.transform.right;
+            camForward.y = 0f;
+            camRight.y = 0f;
+            camForward.Normalize();
+            camRight.Normalize();
+            dashDirection = (camForward * moveInput.y + camRight * moveInput.x).normalized;
+        }
+        else
+        {
+            dashDirection = transform.forward;
+        }
+
+        transform.rotation = Quaternion.LookRotation(dashDirection);
+
+        // Instanciar efecto de líneas de movimiento pegado al mago durante el dash
+        if (dashVfxPrefab != null)
+        {
+            GameObject vfx = Instantiate(dashVfxPrefab, transform.position + Vector3.up * 0.9f, Quaternion.LookRotation(dashDirection));
+            foreach (ParticleSystem ps in vfx.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = ps.main;
+                main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            }
+            vfx.transform.localScale = Vector3.one * dashVfxScale;
+            vfx.transform.SetParent(transform, true);
+            if (vfx.GetComponent<VfxFadeOut>() == null)
+                vfx.AddComponent<VfxFadeOut>();
+        }
+        else
+        {
+            SpawnVfx(landVfxPrefab, transform.position + Vector3.up * 0.1f, 0.55f);
+        }
+
+        DiabloCamera.Shake(0.1f, 0.1f, triggerHitStop: false);
+    }
+
     private void HandleAttackInput()
     {
         if (Mouse.current == null) return;
-        if (isAttacking || cooldownTimer > 0f) return;
+        if (cooldownTimer > 0f) return;
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             if (TryGetMouseWorldPoint(out Vector3 clickPoint))
             {
                 float distance = Vector3.Distance(transform.position, clickPoint);
-
                 if (distance <= attackRange)
                 {
                     PerformAttack(clickPoint);
@@ -173,11 +281,37 @@ public class PlayerMovement : MonoBehaviour
             animator.Play(attackAnim, upperBodyLayerIndex, 0f);
         }
 
-        SpawnVfx(attackVfxPrefab, targetPoint + Vector3.up * 0.05f, 1f);
-        SpawnVfx(attackBurstVfxPrefab, targetPoint + Vector3.up * 0.2f, 0.6f);
+        SpawnVfx(attackVfxPrefab, targetPoint + Vector3.up * 0.05f, vfxRadiusMultiplier);
+        SpawnVfx(attackBurstVfxPrefab, targetPoint + Vector3.up * 0.2f, 1f);
 
-        // Detección 100% por contrato de interfaz IDamageable (sin LayerMasks)
-        Collider[] hitColliders = Physics.OverlapSphere(targetPoint, attackRadius);
+        DealAreaDamage(targetPoint, attackRadius, attackDamage);
+
+        if (extraMiniLightnings > 0)
+        {
+            StartCoroutine(SpawnMiniLightningsRoutine(targetPoint, extraMiniLightnings));
+        }
+    }
+
+    private IEnumerator SpawnMiniLightningsRoutine(Vector3 center, int count)
+    {
+        GameObject boltPrefab = attackBurstVfxPrefab != null ? attackBurstVfxPrefab : attackVfxPrefab;
+
+        for (int i = 0; i < count; i++)
+        {
+            yield return new WaitForSeconds(0.14f);
+
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            float dist = Random.Range(attackRadius * 0.55f, attackRadius * 1.15f);
+            Vector3 miniPos = center + new Vector3(Mathf.Cos(angle) * dist, 0f, Mathf.Sin(angle) * dist);
+
+            SpawnVfx(boltPrefab, miniPos + Vector3.up * 0.15f, 0.65f);
+            DealAreaDamage(miniPos, attackRadius * 0.65f, attackDamage * 0.55f);
+        }
+    }
+
+    private void DealAreaDamage(Vector3 center, float radius, float baseDmg)
+    {
+        Collider[] hitColliders = Physics.OverlapSphere(center, radius);
         HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
 
         foreach (Collider col in hitColliders)
@@ -185,13 +319,21 @@ public class PlayerMovement : MonoBehaviour
             IDamageable target = col.GetComponentInParent<IDamageable>();
             if (target != null && !target.IsDead && target.Team != health.Team && damagedTargets.Add(target))
             {
-                target.TakeDamage(attackDamage);
+                float finalDmg = stats.RollDamage(baseDmg, isClickAttack: true, out bool isCrit);
+                target.TakeDamage(finalDmg, isCrit);
             }
         }
     }
 
     private void MoveAndJump()
     {
+        // Si está en medio de un Dash, se desplaza horizontalmente a toda velocidad
+        if (isDashing)
+        {
+            controller.Move(dashDirection * (dashSpeed * Time.deltaTime));
+            return;
+        }
+
         bool grounded = controller.isGrounded;
 
         if (grounded && verticalVelocity < 0f)
@@ -275,7 +417,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (isJumping || isFalling || landingTimer > 0f) return;
 
-        bool isMoving = moveInput.sqrMagnitude > 0.01f;
+        bool isMoving = isDashing || moveInput.sqrMagnitude > 0.01f;
         PlayBaseAnimation(isMoving ? runAnim : idleAnim, 0.1f);
     }
 
@@ -305,6 +447,8 @@ public class PlayerMovement : MonoBehaviour
         isAttacking = false;
         isJumping = false;
         isFalling = false;
+        isDashing = false;
+        controller.detectCollisions = true;
 
         if (animator != null && animator.layerCount > upperBodyLayerIndex)
             animator.SetLayerWeight(upperBodyLayerIndex, 0f);
@@ -318,16 +462,26 @@ public class PlayerMovement : MonoBehaviour
         isDead = false;
         isJumping = false;
         isFalling = false;
+        isDashing = false;
+        controller.detectCollisions = true;
         if (health != null) health.Initialize(health.MaxHealth);
         PlayBaseAnimation(idleAnim, 0.1f, forceRestart: true);
     }
 
-    private void OnDrawGizmosSelected()
+    // Mejoras
+    public void UpgradeCooldown(float mult) => attackCooldown = Mathf.Max(0.16f, attackCooldown * mult);
+    public void UpgradeMoveSpeed(float mult) => moveSpeed *= mult;
+    public void UpgradeRange(float mult) => attackRange *= mult;
+    public void AddMiniLightnings(int count) => extraMiniLightnings += count;
+    public void UpgradeRadius(float mult)
     {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
-
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(lastAttackPoint, attackRadius);
+        attackRadius *= mult;
+        vfxRadiusMultiplier *= mult;
+    }
+    public void UpgradeDash()
+    {
+        maxDashCharges = Mathf.Min(6, maxDashCharges + 1);
+        CurrentDashCharges = Mathf.Min(maxDashCharges, CurrentDashCharges + 1);
+        dashRechargeTime *= 0.82f;
     }
 }

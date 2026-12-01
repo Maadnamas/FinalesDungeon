@@ -201,6 +201,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  armor: 0
+  healthRegen: 0
   team: 2
 --- !u!143 &5801148588159278042
 CharacterController:
@@ -245,10 +247,15 @@ MonoBehaviour:
   attackDistance: 1.6
   attackCooldown: 1.3
   gravity: -20
-  spawnVfxPrefab: {fileID: 6716933543107358056, guid: 8a334e7c388e77347a1dddd727ef3446, type: 3}
-  hitVfxPrefab: {fileID: 3548588485384254792, guid: 2f9e7dc163581394da1e00b561eed65d, type: 3}
+  flashDuration: 0.08
+  knockbackForce: 3.5
+  hitStunDuration: 0.12
+  spawnVfxPrefab: {fileID: 3165652264736840632, guid: 31e1448bbc469064e89a752925fc2ea4, type: 3}
+  hitVfxPrefab: {fileID: 3077343761403282166, guid: f78aaaec3b393e24ca74cd6de8194347, type: 3}
   deathVfxPrefab: {fileID: 417761080263594737, guid: 7800b8f6b712bfe49bd663eeb3ebe1e4, type: 3}
   vfxScale: 0.6
+  lootDropVfxPrefab: {fileID: 0}
+  xpReward: 15
   animator: {fileID: 2278229663569570148}
   idleAnim: Idle
   runAnim: Run
@@ -272,8 +279,12 @@ MonoBehaviour:
   barWidth: 2.2
   barHeight: 0.28
   barColor: {r: 1, g: 0.25, b: 0.25, a: 0.95}
+  ghostColor: {r: 1, g: 1, b: 1, a: 0.95}
   bgColor: {r: 0.1, g: 0.1, b: 0.1, a: 0.85}
-  damageTextColor: {r: 1, g: 0.9, b: 0.2, a: 1}
+  ghostDelay: 0.22
+  ghostDrainSpeed: 2.5
+  normalTextColor: {r: 1, g: 0.92, b: 0.2, a: 1}
+  critTextColor: {r: 1, g: 0.35, b: 0.1, a: 1}
   textFloatSpeed: 1.6
   textDuration: 0.65
 --- !u!1 &1431334521042278786

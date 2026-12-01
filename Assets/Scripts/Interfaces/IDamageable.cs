@@ -2,12 +2,12 @@ public enum Team
 {
     Player,
     Enemy,
-    Neutral // Barriles, cajas o cristales: les puede pegar cualquiera
+    Neutral
 }
 
 public interface IDamageable
 {
     Team Team { get; }
     bool IsDead { get; }
-    void TakeDamage(float amount);
+    void TakeDamage(float amount, bool isCrit = false);
 }

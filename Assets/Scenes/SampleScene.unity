@@ -2280,7 +2280,7 @@ PrefabInstance:
     - target: {fileID: 2284331994438472056, guid: 5e5f2543275bc014f869aafc13ec9f03, type: 3}
       propertyPath: attackVfxPrefab
       value: 
-      objectReference: {fileID: 4503612902121041701, guid: 5a936c83b1746f14f9100db745e94f04, type: 3}
+      objectReference: {fileID: 1856981849721026, guid: 4679b7d4913ed45dcadbf24be51fcd6d, type: 3}
     - target: {fileID: 2284331994438472056, guid: 5e5f2543275bc014f869aafc13ec9f03, type: 3}
       propertyPath: attackRotationSpeed
       value: 10
